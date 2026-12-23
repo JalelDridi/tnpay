@@ -1,6 +1,6 @@
 {
   "name": "@tnpay/teif",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "Create and check Tunisian electronic invoices (TEIF, El Fatoora) in TypeScript: exact millime totals, and every mistake explained in French or English.",
   "license": "MIT",
   "author": "Mohamed Jalel Dridi",
