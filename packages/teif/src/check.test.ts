@@ -179,11 +179,18 @@ describe("check", () => {
     expect(codes(xml)).toContain("AMOUNTS_SWAPPED");
   });
 
+  it("refuses half of a character pair", () => {
+    const xml = change(">Site web<", ">Site \uD800<");
+    const line = xml.split("\n").findIndex((l) => l.includes("Site")) + 1;
+    const [issue, ...others] = check(xml);
+    expect(issue).toMatchObject({ code: "XML_MALFORMED", line });
+    expect(others).toEqual([]);
+  });
+
   it("cuts long values and never throws on rubbish", () => {
     const [issue] = check(change(">231226<", `>${"9".repeat(200)}<`));
     expect([...issue!.value!]).toHaveLength(100);
     for (const text of [
-      "<a>\uD800</a>",
       "<",
       "<a",
       "a",
