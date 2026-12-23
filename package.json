@@ -9,6 +9,7 @@
     "build": "pnpm -r --filter \"@tnpay/*\" build",
     "test": "vitest run",
     "test:watch": "vitest",
+    "test:parity": "vitest run --config vitest.parity.config.ts",
     "typecheck": "pnpm -r typecheck",
     "lint": "eslint .",
     "format": "prettier --write .",

@@ -24,6 +24,7 @@ jobs:
       - run: pnpm format:check
       - run: pnpm typecheck
       - run: pnpm test
+      - run: pnpm test:parity
       - run: pnpm build
       - run: pnpm --filter demo typecheck
       - run: pnpm --filter demo build
