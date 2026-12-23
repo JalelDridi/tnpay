@@ -183,6 +183,7 @@ describe("check", () => {
     const [issue] = check(change(">231226<", `>${"9".repeat(200)}<`));
     expect([...issue!.value!]).toHaveLength(100);
     for (const text of [
+      "<a>\uD800</a>",
       "<",
       "<a",
       "a",

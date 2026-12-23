@@ -13,7 +13,8 @@ TypeScript SDK for Tunisian payment gateways. Konnect first. Spec: `docs/superpo
 - `packages/core` — `@tnpay/core`: money helpers, HTTP client, idempotency store, status type. Gateway-neutral.
 - `packages/konnect` — `@tnpay/konnect`: Konnect client, webhook handler, and the fake server on the `./fake` entry.
 - `packages/flouci` — `@tnpay/flouci`: the same shape for Flouci, plus refunds.
-- `apps/demo` — Next.js demo checkout (not published).
+- `packages/teif` — `@tnpay/teif`: creates and checks e-invoices (TEIF). `schema.ts` is written by hand; never commit TTN's XSD or the comparison fixtures. `pnpm test:parity` (network) compares with the Java validator.
+- `apps/demo` — Next.js demo checkout, and the e-invoice checker at `/teif` (not published).
 - `docs/` — guides.
 
 ## Rules

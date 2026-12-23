@@ -39,6 +39,14 @@ export function readXml(input: string): { root: Node; encoding?: string } {
     );
   }
 
+  // The parser lets half of a character pair through; XML does not allow it.
+  const broken = /\p{Surrogate}/u.exec(xml);
+  if (broken) {
+    const line = xml.slice(0, broken.index).split("\n").length;
+    const detail = "disallowed character.";
+    throw new ReadError("XML_MALFORMED", { path: "/", line }, { detail });
+  }
+
   const parser = new SaxesParser({ xmlns: true, position: true });
   const stack: Node[] = [];
   let root: Node | undefined;

@@ -2,10 +2,11 @@
 
 [![CI](https://github.com/JalelDridi/tnpay/actions/workflows/ci.yml/badge.svg)](https://github.com/JalelDridi/tnpay/actions/workflows/ci.yml) [![@tnpay/konnect on npm](https://img.shields.io/npm/v/%40tnpay%2Fkonnect?label=%40tnpay%2Fkonnect)](https://www.npmjs.com/package/@tnpay/konnect) [![@tnpay/flouci on npm](https://img.shields.io/npm/v/%40tnpay%2Fflouci?label=%40tnpay%2Fflouci)](https://www.npmjs.com/package/@tnpay/flouci) [![downloads](https://img.shields.io/npm/dm/%40tnpay%2Fcore?label=downloads)](https://www.npmjs.com/package/@tnpay/core)
 
-Typed TypeScript SDKs for Tunisian payment gateways: Konnect and Flouci.
+Typed TypeScript packages for Tunisian payments and invoices: Konnect, Flouci and El Fatoora e-invoices.
 
 - **`@tnpay/konnect`**: a typed [Konnect](https://konnect.network) client, a webhook handler that verifies every payment with Konnect before it believes anything, and a fake Konnect server so your tests run without an account.
 - **`@tnpay/flouci`**: the same for [Flouci](https://flouci.com): client, verified webhook handler, refunds, fake server. See [its README](packages/flouci/README.md).
+- **`@tnpay/teif`**: create and check Tunisian e-invoices (TEIF, El Fatoora), with every mistake explained in French or English. [Try the checker](https://tnpay-demo.vercel.app/teif) or see [its README](packages/teif/README.md).
 - **`@tnpay/core`**: the shared pieces: money helpers for millimes and cents, an HTTP client with typed errors, an idempotency store, and the verify-by-lookup webhook handler both gateways use.
 
 **Demo:** [tnpay-demo.vercel.app](https://tnpay-demo.vercel.app), a checkout against the Konnect sandbox. **Source:** [`apps/demo`](apps/demo).
