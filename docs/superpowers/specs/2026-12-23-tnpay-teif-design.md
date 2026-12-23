@@ -31,11 +31,11 @@ Signing, signature verification, sending to TTN, PDF, Factur-X, Arabic messages,
 
 ## Approaches considered
 
-| | Trade-off |
-|---|---|
-| **A. Tunisia: create and check (chosen)** | Small and uncrowded. Says nothing about French rules yet. |
-| B. Tunisia and France | Better for Paris, but longer before anything can be shown. |
-| C. Sign and send as well | Blocked: needs an electronic certificate and a company account with TTN. |
+|                                           | Trade-off                                                                |
+| ----------------------------------------- | ------------------------------------------------------------------------ |
+| **A. Tunisia: create and check (chosen)** | Small and uncrowded. Says nothing about French rules yet.                |
+| B. Tunisia and France                     | Better for Paris, but longer before anything can be shown.               |
+| C. Sign and send as well                  | Blocked: needs an electronic certificate and a company account with TTN. |
 
 ## Sources and trust
 
@@ -51,12 +51,21 @@ import { createInvoice, createCreditNote, check, tnd } from "@tnpay/teif";
 
 const invoice = createInvoice({
   number: "2026-0042",
-  issued: "2026-12-23",            // YYYY-MM-DD
-  due: "2027-01-22",               // optional
+  issued: "2026-12-23", // YYYY-MM-DD
+  due: "2027-01-22", // optional
   seller: { taxId: "1234567XAM000", name, address },
-  buyer:  { taxId: "7654321YAM000", name, address }, // or { cin } | { residencePermit } | { foreignId }
-  lines: [{ code: "WEB", label: "Site web", qty: 1, unit: "UNIT", price: tnd(1200), vat: 19 }],
-  stampDuty: tnd(1),               // optional, never added silently
+  buyer: { taxId: "7654321YAM000", name, address }, // or { cin } | { residencePermit } | { foreignId }
+  lines: [
+    {
+      code: "WEB",
+      label: "Site web",
+      qty: 1,
+      unit: "UNIT",
+      price: tnd(1200),
+      vat: 19,
+    },
+  ],
+  stampDuty: tnd(1), // optional, never added silently
 });
 invoice.totals; // { net, vat: [{ rate, base, amount }], stampDuty, total } in millimes
 invoice.toXml();
@@ -68,12 +77,14 @@ const issues = check(xml, { lang: "fr" }); // Issue[]; default "en"
 
 ```ts
 interface Issue {
-  code: string;              // stable, e.g. "TAX_ID_FORMAT"
+  code: string; // stable, e.g. "TAX_ID_FORMAT"
   severity: "error" | "warning";
-  path: string;              // /TEIF/InvoiceBody/Bgm/DocumentIdentifier
-  line?: number; column?: number;
-  value?: string;            // the offending value, cut at 100 characters
-  message: string; fix: string;
+  path: string; // /TEIF/InvoiceBody/Bgm/DocumentIdentifier
+  line?: number;
+  column?: number;
+  value?: string; // the offending value, cut at 100 characters
+  message: string;
+  fix: string;
 }
 ```
 
@@ -89,16 +100,16 @@ interface Issue {
 - VAT rates: 0, 7, 13, 19.
 - Credit notes use positive amounts and put the original number in `DocumentReferences` as I-89. This is our reading; the README marks it "to confirm with TTN".
 
-| TEIF place | Codes |
-|---|---|
-| `Bgm/DocumentType` | I-11 invoice, I-12 credit note |
-| `Dtm` | I-31 issue date, I-32 due date, format `ddMMyy` |
-| `PartnerSection` | I-62 seller, I-64 buyer |
-| `MessageSenderIdentifier`, `MessageRecieverIdentifier` | the seller, the buyer |
-| Identifier type | I-01 tax number, I-02 CIN, I-03 residence permit, I-04 foreign |
-| `LinMoa` | I-183 unit price, I-171 line net |
-| `InvoiceMoa` | I-176 total before tax, I-182 total tax base, I-181 total tax, I-180 total to pay |
-| `InvoiceTax` | I-1602 VAT with I-177 base and I-178 amount per rate; I-1601 stamp duty with I-178 |
+| TEIF place                                             | Codes                                                                              |
+| ------------------------------------------------------ | ---------------------------------------------------------------------------------- |
+| `Bgm/DocumentType`                                     | I-11 invoice, I-12 credit note                                                     |
+| `Dtm`                                                  | I-31 issue date, I-32 due date, format `ddMMyy`                                    |
+| `PartnerSection`                                       | I-62 seller, I-64 buyer                                                            |
+| `MessageSenderIdentifier`, `MessageRecieverIdentifier` | the seller, the buyer                                                              |
+| Identifier type                                        | I-01 tax number, I-02 CIN, I-03 residence permit, I-04 foreign                     |
+| `LinMoa`                                               | I-183 unit price, I-171 line net                                                   |
+| `InvoiceMoa`                                           | I-176 total before tax, I-182 total tax base, I-181 total tax, I-180 total to pay  |
+| `InvoiceTax`                                           | I-1602 VAT with I-177 base and I-178 amount per rate; I-1601 stamp duty with I-178 |
 
 - Element order, required fields and lengths follow the schema. Total tax (I-181) includes stamp duty. The generated XML must pass our own `check()` with no errors or warnings; a property test proves it.
 - The seller's tax number must pass the schema. The buyer's may use any form the guide allows, including code F and secondary establishments, because the schema accepts those for buyers. Malformed numbers are refused for both.

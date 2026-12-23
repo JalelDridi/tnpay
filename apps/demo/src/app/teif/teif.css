@@ -1,0 +1,247 @@
+:root {
+  color-scheme: light dark;
+  --bg: light-dark(#fff, #0f1217);
+  --ink: light-dark(#10131a, #eef0f4);
+  --quiet: light-dark(#4b5262, #b3bac8);
+  --rule: light-dark(#d5d9e1, #333a47);
+  --red: light-dark(#b50f1c, #ff8a8f);
+  --blue: light-dark(#0b4f8a, #8cc4f5);
+  --field: light-dark(#0b4f8a, #0a3a66);
+  --panel: light-dark(#fff, #171b22);
+  --tint: light-dark(#f1f5fa, #11151b);
+}
+* {
+  box-sizing: border-box;
+  min-width: 0;
+}
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font:
+    16px/1.55 var(--serif),
+    Georgia,
+    serif;
+}
+.wide {
+  max-width: 1200px;
+  margin: auto;
+  padding: 24px max(16px, 3vw) 48px;
+}
+h1,
+h2,
+h3 {
+  margin: 0;
+  font-weight: 600;
+  line-height: 1.15;
+}
+h1 {
+  font-size: clamp(30px, 4.6vw, 46px);
+  max-width: 24ch;
+  text-wrap: balance;
+  margin: 28px 0 14px;
+}
+h2 {
+  font-size: 20px;
+}
+h3 {
+  font-size: 20px;
+  margin-bottom: 10px;
+}
+p {
+  margin: 0;
+  max-width: 68ch;
+}
+code,
+pre,
+textarea {
+  font-family: ui-monospace, Consolas, monospace;
+}
+.top {
+  background: var(--field);
+  color: #fff;
+}
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px 20px;
+}
+nav a {
+  color: inherit;
+  text-underline-offset: 4px;
+}
+.app {
+  background: var(--panel);
+  color: var(--ink);
+  border-radius: 10px;
+  margin-top: 26px;
+}
+.bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 18px;
+}
+.bar h2 {
+  margin-right: auto;
+}
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  cursor: pointer;
+}
+.bar button {
+  min-height: 44px;
+  padding: 6px 14px;
+}
+button:hover {
+  border-color: var(--ink);
+}
+button.main {
+  background: var(--field);
+  border-color: var(--field);
+  color: #fff;
+}
+button[aria-pressed="true"] {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--bg);
+}
+:focus-visible {
+  outline: 3px solid var(--red);
+  outline-offset: 2px;
+}
+.alert {
+  max-width: none;
+  padding: 12px 18px;
+  border-top: 1px solid var(--rule);
+  color: var(--red);
+  font-weight: 600;
+}
+.panes {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  border-block: 1px solid var(--rule);
+}
+.panes > section {
+  padding: 18px;
+}
+.panes > section + section {
+  border-left: 1px solid var(--rule);
+}
+dl {
+  margin: 0;
+}
+dl > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 7px 0;
+  border-bottom: 1px solid var(--rule);
+}
+dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+  text-align: right;
+  font-variant-numeric: tabular-nums lining-nums;
+}
+dl .bad {
+  color: var(--red);
+  font-weight: 600;
+}
+dl .total {
+  border: 0;
+  font-weight: 600;
+}
+ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+li {
+  padding: 12px 0;
+  border-top: 1px solid var(--rule);
+  overflow-wrap: anywhere;
+}
+li:first-child {
+  border: 0;
+  padding-top: 0;
+}
+.kind {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+  color: var(--blue);
+}
+.error .kind {
+  color: var(--red);
+}
+.kind button {
+  color: var(--ink);
+  padding: 2px 10px;
+  min-height: 28px;
+}
+.file {
+  padding: 18px;
+}
+.file label {
+  font-weight: 600;
+}
+.file p,
+.note {
+  font-size: 14px;
+  color: var(--quiet);
+}
+textarea {
+  display: block;
+  width: 100%;
+  height: 340px;
+  margin-top: 10px;
+  padding: 12px;
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  background: var(--tint);
+  color: inherit;
+  font-size: 14px;
+  line-height: 21px;
+  white-space: pre;
+  overflow: auto;
+  resize: vertical;
+}
+footer.wide {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  gap: 24px 48px;
+  align-items: end;
+  padding-top: 36px;
+}
+pre {
+  margin: 14px 0 0;
+  padding: 14px;
+  border-radius: 6px;
+  background: var(--tint);
+  font-size: 14px;
+  overflow-x: auto;
+}
+@media (max-width: 720px) {
+  .panes,
+  footer.wide {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .panes > section + section {
+    border-left: 0;
+    border-top: 1px solid var(--rule);
+  }
+  .bar h2 {
+    width: 100%;
+  }
+  textarea {
+    font-size: 16px;
+  }
+}
